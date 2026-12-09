@@ -1,6 +1,6 @@
 // Dados públicos da CUTTING CREW Barbershop.
 // Origem: perfil da barbearia no Fresha e Linktree oficial (consultados em outubro de 2026).
-// Tudo o que está aqui foi lido dessas fontes. O que falta validar está em CONTEUDOS_POR_CONFIRMAR.md.
+// Tudo o que está aqui foi lido dessas fontes. O que falta validar está registado num documento interno de conteúdos por confirmar (fora do repositório público).
 
 export const business = {
   name: "CUTTING CREW",

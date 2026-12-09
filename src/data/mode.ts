@@ -4,5 +4,5 @@
 // `npm run build:oficial` -> versão oficial: usa o ficheiro .env.oficial (VITE_DEMO_MODE=false).
 //
 // Só se deve usar a versão oficial depois de o responsável pela CUTTING CREW
-// autorizar a publicação e de os conteúdos de CONTEUDOS_POR_CONFIRMAR.md estarem validados.
+// autorizar a publicação e de os conteúdos por confirmar (documento interno, fora do repositório público) estarem validados.
 export const isDemo: boolean = import.meta.env.VITE_DEMO_MODE !== "false";
