@@ -1,4 +1,4 @@
-﻿# Dependências
+# Dependências
 node_modules/
 
 # Build
@@ -25,7 +25,6 @@ test-results/
 
 # Fotografias originais
 photos/*
-!photos/LEIA-ME.txt
 
 # Configurações locais
 .vscode/*
@@ -48,5 +47,7 @@ Thumbs.db
 # Capturas de ecrã dos testes
 tests/screenshots/
 
-# Manter instruções da pasta de fotografias
-!photos/LEIA-ME.txt
+# Documentos internos e originais de marca (CC-3)
+CONTEUDOS_POR_CONFIRMAR.md
+AUDITORIA_LANCAMENTO.md
+brand/
