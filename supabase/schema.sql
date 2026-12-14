@@ -27,6 +27,38 @@ create table if not exists public.photos (
 );
 create index if not exists photos_profile_idx on public.photos (profile_id, criado_em desc);
 
+-- A policy count(*) below is useful as a second guard, but by itself it is
+-- not concurrency-safe: two simultaneous inserts can both observe 23 rows.
+-- Serialize inserts per profile and enforce the cap inside the database.
+create or replace function public.enforce_photo_limit()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+declare
+  total_photos integer;
+begin
+  perform pg_advisory_xact_lock(hashtextextended(new.profile_id::text, 0));
+
+  select count(*)::integer
+    into total_photos
+    from public.photos
+   where profile_id = new.profile_id;
+
+  if total_photos >= 24 then
+    raise exception 'photo_limit_reached'
+      using errcode = '23514';
+  end if;
+
+  return new;
+end;
+$;
+
+drop trigger if exists photos_enforce_limit on public.photos;
+create trigger photos_enforce_limit
+before insert on public.photos
+for each row execute function public.enforce_photo_limit();
+
 alter table public.profiles enable row level security;
 alter table public.photos enable row level security;
 
