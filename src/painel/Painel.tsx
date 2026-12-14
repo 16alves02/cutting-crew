@@ -255,7 +255,12 @@ function Area({
       setMsg("Fotografias publicadas.");
       await carregar();
     } catch (e) {
-      setMsg(`Não foi possível enviar: ${(e as Error).message}`);
+      const erro = e as { code?: string; message?: string };
+      if (erro.code === "23514" || erro.message?.includes("photo_limit_reached")) {
+        setMsg(`Podes ter no máximo ${MAX_FOTOS} fotografias.`);
+      } else {
+        setMsg(`Não foi possível enviar: ${erro.message || "erro desconhecido"}`);
+      }
     }
     setOcupado(false);
   }
