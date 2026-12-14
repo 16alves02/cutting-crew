@@ -38,6 +38,11 @@ as $
 declare
   total_photos integer;
 begin
+  if auth.uid() is not null and new.profile_id is distinct from auth.uid() then
+    raise exception 'photo_profile_mismatch'
+      using errcode = '42501';
+  end if;
+
   perform pg_advisory_xact_lock(hashtextextended(new.profile_id::text, 0));
 
   select count(*)::integer
