@@ -77,7 +77,7 @@ O site é estático; o painel precisa de uma base de dados. Usa o **Supabase** (
 6. Em **Authentication > URL Configuration**, pôr o endereço do site em "Site URL" e `https://ENDERECO-DO-SITE/painel` em "Redirect URLs" (serve para o "Esqueci-me da palavra-passe").
 7. Entrar em `https://ENDERECO-DO-SITE/painel`, experimentar com uma conta e confirmar que o perfil aparece em Equipa.
 
-**Como funciona a segurança:** cada barbeiro só lê e altera o seu perfil, as suas fotografias e a sua pasta de ficheiros (regras RLS em `supabase/schema.sql`). Máximo de 24 fotografias por barbeiro, 2 MB por imagem; as fotografias são reduzidas e perdem a localização antes de sair do telemóvel. Ao enviar, o barbeiro confirma que tem autorização das pessoas que aparecem.
+**Como funciona a segurança:** cada barbeiro só lê e altera o seu perfil, as suas fotografias e a sua pasta de ficheiros (regras RLS em `supabase/schema.sql`). O limite de 24 fotografias por barbeiro é imposto também por um trigger SQL com bloqueio transacional por perfil, para impedir que envios concorrentes ultrapassem o limite. Cada imagem tem no máximo 2 MB e é reduzida, perdendo a localização antes de sair do telemóvel. Ao enviar, o barbeiro confirma que tem autorização das pessoas que aparecem.
 
 **Gestão do responsável:** para esconder uma fotografia do site, em **Table Editor > photos** pôr `visivel` a falso. Para remover um barbeiro, apagar o utilizador em Authentication (as fotografias dele saem do site).
 
